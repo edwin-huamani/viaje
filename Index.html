@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Evaluación de Ciudades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4285F4;
+            --secondary-color: #34A853;
+            --accent-color: #EA4335;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(to right, #4285F4, #34A853);
+            color: white;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .progress-container {
+            background-color: #e9ecef;
+            height: 10px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #34A853, #FBBC05);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .form-section {
+            padding: 30px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .city-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .city-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .city-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .city-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+        
+        .city-info {
+            flex: 1;
+        }
+        
+        .city-name {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        
+        .info-link {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .info-link:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .rating-container {
+            margin: 20px 0;
+        }
+        
+        .stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-start;
+        }
+        
+        .stars input {
+            display: none;
+        }
+        
+        .stars label {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            color: #ddd;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+        
+        .stars input:checked ~ label,
+        .stars label:hover,
+        .stars label:hover ~ label {
+            color: #ffc107;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            min-height: 120px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .btn {
+            padding: 14px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-next {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-prev {
+            background-color: var(--gray-color);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .thank-you-message {
+            text-align: center;
+            padding: 50px 30px;
+        }
+        
+        .thank-you-message h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .thank-you-message p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: var(--gray-color);
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .form-link {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .form-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .form-link a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .city-header {
+                flex-direction: column;
+            }
+            
+            .city-image {
+                width: 100%;
+                height: 200px;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+            </div>
+            <h1>Encuesta de Evaluación de Ciudades</h1>
+            <p>Por favor, comparte tu opinión sobre estas ciudades</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <form id="surveyForm">
+            <!-- Sección de información personal -->
+            <section id="personalInfoSection" class="form-section">
+                <h2 class="section-title">Información Personal</h2>
+                <div class="form-group">
+                    <label for="fullName"><i class="fas fa-user"></i> Nombre completo:</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Ingresa tu nombre completo">
+                </div>
+                <div class="form-group">
+                    <label for="tutorName"><i class="fas fa-user-friends"></i> Nombre del tutor:</label>
+                    <input type="text" id="tutorName" name="tutorName" required placeholder="Ingresa el nombre de tu tutor">
+                </div>
+                <button type="button" class="btn btn-next" onclick="showCities()">Siguiente <i class="fas fa-arrow-right"></i></button>
+            </section>
+            
+            <!-- Sección de evaluación de ciudades -->
+            <section id="citiesSection" class="form-section hidden">
+                <h2 class="section-title">Evaluación de Ciudades</h2>
+                <p>Por favor, califica cada ciudad y comparte tus comentarios.</p>
+                
+                <div id="citiesContainer">
+                    <!-- Las ciudades se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="navigation">
+                    <button type="button" class="btn btn-prev" onclick="showPersonalInfo()"><i class="fas fa-arrow-left"></i> Anterior</button>
+                    <button type="submit" class="btn btn-next">Enviar Encuesta <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </section>
+        </form>
+        
+        <!-- Mensaje de agradecimiento -->
+        <section id="thankYouSection" class="form-section hidden">
+            <div class="thank-you-message">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>¡Gracias por completar nuestra encuesta!</h2>
+                <p>Tu opinión es muy valiosa para nosotros.</p>
+            </div>
+            
+            <div class="form-link">
+                <p>Los datos se han enviado correctamente a Google Forms.</p>
+                <p>Puedes <a href="https://docs.google.com/forms/d/1FAIpQLSfRz3i2V5+3qJ_cqg6J97e3jXJ3y2wz2Z2Z2Z2Z2Z2Z2Z2Z2Z2ZQ/viewform?usp=sf_link" target="_blank">ver el formulario de Google aquí</a>.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Datos de las ciudades
+        const cities = [
+            {
+                id: 1,
+                name: "París, Francia",
+                image: "https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                infoLink: "https://es.wikipedia.org/wiki/Par%C3%ADs",
+                rating: 0,
+                feedback: ""
+            },
+            {
+                id: 2,
+                name: "Tokio, Japón",
+                image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                infoLink: "https://es.wikipedia.org/wiki/Tokio",
+                rating: 0,
+                feedback: ""
+            },
+            {
+                id: 3,
+                name: "Nueva York, EE. UU.",
+                image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                infoLink: "https://es.wikipedia.org/wiki/Nueva_York",
+                rating: 0,
+                feedback: ""
+            },
+            {
+                id: 4,
+                name: "Roma, Italia",
+                image: "https://images.unsplash.com/photo-1552832230-c0197043a4d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                infoLink: "https://es.wikipedia.org/wiki/Roma",
+                rating: 0,
+                feedback: ""
+            },
+            {
+                id: 5,
+                name: "Sídney, Australia",
+                image: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                infoLink: "https://es.wikipedia.org/wiki/S%C3%ADdney",
+                rating: 0,
+                feedback: ""
+            }
+        ];
+        
+        // Referencias a elementos del DOM
+        const progressBar = document.getElementById('progressBar');
+        const personalInfoSection = document.getElementById('personalInfoSection');
+        const citiesSection = document.getElementById('citiesSection');
+        const citiesContainer = document.getElementById('citiesContainer');
+        const thankYouSection = document.getElementById('thankYouSection');
+        const surveyForm = document.getElementById('surveyForm');
+        
+        // URL del Google Form (ejemplo - debes reemplazarlo con tu propio URL)
+        const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/1FAIpQLSfRz3i2V5+3qJ_cqg6J97e3jXJ3y2wz2Z2Z2Z2Z2Z2Z2Z2Z2Z2ZQ/viewform?usp=sf_link";
+        
+        // Inicializar la encuesta
+        function initSurvey() {
+            updateProgressBar(0);
+            renderCities();
+        }
+        
+        // Renderizar las ciudades en el contenedor
+        function renderCities() {
+            citiesContainer.innerHTML = '';
+            
+            cities.forEach(city => {
+                const cityElement = document.createElement('div');
+                cityElement.className = 'city-card';
+                cityElement.innerHTML = `
+                    <div class="city-header">
+                        <img src="${city.image}" alt="${city.name}" class="city-image">
+                        <div class="city-info">
+                            <h3 class="city-name">${city.name}</h3>
+                            <a href="${city.infoLink}" target="_blank" class="info-link">
+                                <i class="fas fa-info-circle"></i> Más información
+                            </a>
+                        </div>
+                    </div>
+                    <div class="rating-container">
+                        <label>Calificación:</label>
+                        <div class="stars" data-city-id="${city.id}">
+                            <input type="radio" id="star5-${city.id}" name="rating-${city.id}" value="5">
+                            <label for="star5-${city.id}"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star4-${city.id}" name="rating-${city.id}" value="4">
+                            <label for="star4-${city.id}"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star3-${city.id}" name="rating-${city.id}" value="3">
+                            <label for="star3-${city.id}"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star2-${city.id}" name="rating-${city.id}" value="2">
+                            <label for="star2-${city.id}"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star1-${city.id}" name="rating-${city.id}" value="1">
+                            <label for="star1-${city.id}"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-${city.id}">¿Por qué le das esta calificación?</label>
+                        <textarea id="feedback-${city.id}" name="feedback-${city.id}" placeholder="Comparte tus razones..."></textarea>
+                    </div>
+                `;
+                
+                citiesContainer.appendChild(cityElement);
+            });
+        }
+        
+        // Mostrar la sección de información personal
+        function showPersonalInfo() {
+            personalInfoSection.classList.remove('hidden');
+            citiesSection.classList.add('hidden');
+            updateProgressBar(0);
+        }
+        
+        // Mostrar la sección de ciudades
+        function showCities() {
+            const fullName = document.getElementById('fullName').value;
+            const tutorName = document.getElementById('tutorName').value;
+            
+            if (!fullName || !tutorName) {
+                alert('Por favor, completa todos los campos de información personal.');
+                return;
+            }
+            
+            personalInfoSection.classList.add('hidden');
+            citiesSection.classList.remove('hidden');
+            updateProgressBar(50);
+        }
+        
+        // Actualizar la barra de progreso
+        function updateProgressBar(percentage) {
+            progressBar.style.width = percentage + '%';
+        }
+        
+        // Enviar datos a Google Forms
+        function submitToGoogleForms(data) {
+            // Esta función simula el envío a Google Forms
+            // En una implementación real, usarías el URL de tu formulario
+            // y los IDs de campo correspondientes
+            
+            console.log("Datos que se enviarían a Google Forms:", data);
+            
+            // Simulamos un retraso de envío
+            setTimeout(() => {
+                // Mostrar mensaje de agradecimiento
+                citiesSection.classList.add('hidden');
+                thankYouSection.classList.remove('hidden');
+                updateProgressBar(100);
+            }, 1500);
+        }
+        
+        // Manejar el envío del formulario
+        surveyForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Recopilar calificaciones y comentarios
+            cities.forEach(city => {
+                const ratingInput = document.querySelector(`input[name="rating-${city.id}"]:checked`);
+                city.rating = ratingInput ? parseInt(ratingInput.value) : 0;
+                city.feedback = document.getElementById(`feedback-${city.id}`).value;
+                
+                if (city.rating === 0) {
+                    alert(`Por favor, califica ${city.name}`);
+                    return;
+                }
+            });
+            
+            // Preparar datos para enviar a Google Forms
+            const formData = {
+                "nombreCompleto": document.getElementById('fullName').value,
+                "nombreTutor": document.getElementById('tutorName').value,
+                "ciudad1": `${cities[0].name}: ${cities[0].rating} estrellas - ${cities[0].feedback}`,
+                "ciudad2": `${cities[1].name}: ${cities[1].rating} estrellas - ${cities[1].feedback}`,
+                "ciudad3": `${cities[2].name}: ${cities[2].rating} estrellas - ${cities[2].feedback}`,
+                "ciudad4": `${cities[3].name}: ${cities[3].rating} estrellas - ${cities[3].feedback}`,
+                "ciudad5": `${cities[4].name}: ${cities[4].rating} estrellas - ${cities[4].feedback}`
+            };
+            
+            // Enviar datos a Google Forms
+            submitToGoogleForms(formData);
+        });
+        
+        // Inicializar la encuesta cuando se cargue la página
+        window.onload = initSurvey;
+    </script>
+</body>
+</html>
